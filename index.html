@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vyom Fitness — Built for Power</title>
+  <meta name="description" content="Vyom Fitness: An ultra-premium fitness experience. Built through discipline. Defined by strength. Unlock your full potential with cinematic training programs and world-class coaching." />
+  <meta name="theme-color" content="#050505" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============================================
+       PRELOADER
+       ============================================ -->
+  <div id="preloader" class="preloader">
+    <div class="preloader-inner">
+      <div class="preloader-ring"></div>
+      <div class="preloader-text">
+        <span class="preloader-brand">VYOM</span>
+        <span class="preloader-sub">Loading Experience</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================
+       FULLSCREEN WEBGL CANVAS
+       ============================================ -->
+  <canvas id="webgl-canvas"></canvas>
+
+  <!-- ============================================
+       NAVBAR — Apple-style Glassmorphism
+       ============================================ -->
+  <nav id="navbar" class="navbar">
+    <div class="navbar-inner">
+      <a href="#" class="navbar-brand" id="nav-brand">
+        <span class="brand-mark">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.4 14.4l5.6-5.6a2 2 0 0 0 0-2.8l-1.6-1.6a2 2 0 0 0-2.8 0l-5.6 5.6M9.6 9.6L4 15.2a2 2 0 0 0 0 2.8l1.6 1.6a2 2 0 0 0 2.8 0l5.6-5.6M14 10l-4 4"/>
+          </svg>
+        </span>
+        <span class="brand-text">Vyom Fitness</span>
+      </a>
+      <ul class="navbar-links" id="nav-links">
+        <li><a href="#hero" class="nav-link active" data-section="hero">Home</a></li>
+        <li><a href="#section-training" class="nav-link" data-section="training">Training</a></li>
+        <li><a href="#section-programs" class="nav-link" data-section="programs">Programs</a></li>
+        <li><a href="#section-transformation" class="nav-link" data-section="transformation">Results</a></li>
+        <li><a href="contact.html" class="nav-link" data-section="contact">Contact</a></li>
+      </ul>
+      <div class="navbar-actions">
+        <a href="#section-programs" class="btn-cta-nav" id="nav-cta">
+          <span>Join Now</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+      <button class="navbar-hamburger" id="nav-hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu" id="mobile-menu">
+    <ul class="mobile-menu-links">
+      <li><a href="#hero" class="mobile-link">Home</a></li>
+      <li><a href="#section-training" class="mobile-link">Training</a></li>
+      <li><a href="#section-programs" class="mobile-link">Programs</a></li>
+      <li><a href="#section-transformation" class="mobile-link">Results</a></li>
+      <li><a href="contact.html" class="mobile-link">Contact</a></li>
+    </ul>
+    <a href="#section-programs" class="btn-cta-mobile">Join Now</a>
+  </div>
+
+  <!-- ============================================
+       SCROLL PROGRESS BAR
+       ============================================ -->
+  <div class="scroll-progress" id="scroll-progress">
+    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- ============================================
+       MAIN CONTENT
+       ============================================ -->
+  <main id="main-content">
+
+    <!-- ======= SECTION 1: HERO ======= -->
+    <section class="section section-hero" id="hero">
+      <div class="hero-content">
+        <div class="hero-tag">
+          <span class="tag-line"></span>
+          <span class="tag-text">THE BEGINNING</span>
+          <span class="tag-line"></span>
+        </div>
+        <h1 class="hero-headline" id="hero-headline">
+          <span class="hero-line" data-delay="0">BUILT FOR</span>
+          <span class="hero-line hero-accent" data-delay="1">POWER<span class="dot">.</span></span>
+        </h1>
+        <p class="hero-sub" id="hero-sub">Every transformation starts with effort.<br/>Strength is earned one rep at a time.</p>
+        <div class="hero-cta-group" id="hero-cta">
+          <a href="#section-programs" class="btn-primary" id="btn-join-hero">
+            <span>Start Your Journey</span>
+            <div class="btn-glow"></div>
+          </a>
+          <a href="#section-training" class="btn-ghost" id="btn-explore">
+            <span>Explore</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+          </a>
+        </div>
+      </div>
+      <!-- Scroll indicator -->
+      <div class="scroll-indicator" id="scroll-indicator">
+        <div class="scroll-mouse">
+          <div class="scroll-wheel"></div>
+        </div>
+        <span class="scroll-text">SCROLL TO BEGIN</span>
+      </div>
+    </section>
+
+    <!-- ======= SECTION 2: TRAINING ======= -->
+    <section class="section section-training" id="section-training">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div class="section-tag">
+            <span class="tag-line"></span>
+            <span class="tag-text">TRAINING</span>
+            <span class="tag-line"></span>
+          </div>
+          <h2 class="section-title">
+            <span class="title-line">World-class programs,</span>
+            <span class="title-line title-accent">tailored for you.</span>
+          </h2>
+          <p class="section-subtitle">Six disciplines. One goal. Your peak performance.</p>
+        </div>
+        <div class="training-grid">
+          <div class="training-card" data-reveal data-delay="0" id="tc-1">
+            <div class="tc-icon">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6.5 6.5h11v11h-11z"/><path d="M6.5 6.5L1 1m16 5.5L22.5 1M6.5 17.5L1 23m16-5.5L22.5 23"/></svg>
+            </div>
+            <h3 class="tc-title">Strength & Power</h3>
+            <p class="tc-desc">Heavy compound lifts, progressive overload, and periodized programming for maximum muscle and force output.</p>
+            <div class="tc-meta">
+              <span class="tc-tag-pill">Advanced</span>
+              <span class="tc-tag-pill">60 min</span>
+            </div>
+          </div>
+          <div class="training-card" data-reveal data-delay="1" id="tc-2">
+            <div class="tc-icon">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <h3 class="tc-title">HIIT & Conditioning</h3>
+            <p class="tc-desc">High-intensity interval training engineered to torch calories, boost VO2 max, and build unshakeable endurance.</p>
+            <div class="tc-meta">
+              <span class="tc-tag-pill">All Levels</span>
+              <span class="tc-tag-pill">45 min</span>
+            </div>
+          </div>
+          <div class="training-card" data-reveal data-delay="2" id="tc-3">
+            <div class="tc-icon">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 2v10l7-4"/></svg>
+            </div>
+            <h3 class="tc-title">CrossFit</h3>
+            <p class="tc-desc">Constantly varied functional movements at high intensity. Build total-body strength and stamina.</p>
+            <div class="tc-meta">
+              <span class="tc-tag-pill">Intermediate</span>
+              <span class="tc-tag-pill">50 min</span>
+            </div>
+          </div>
+          <div class="training-card" data-reveal data-delay="3" id="tc-4">
+            <div class="tc-icon">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+            </div>
+            <h3 class="tc-title">Yoga & Mobility</h3>
+            <p class="tc-desc">Restore balance, enhance flexibility, and sharpen mental focus through guided yoga and mobility flows.</p>
+            <div class="tc-meta">
+              <span class="tc-tag-pill">All Levels</span>
+              <span class="tc-tag-pill">55 min</span>
+            </div>
+          </div>
+          <div class="training-card" data-reveal data-delay="4" id="tc-5">
+            <div class="tc-icon">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+            </div>
+            <h3 class="tc-title">Boxing & MMA</h3>
+            <p class="tc-desc">Combat sports training for full-body conditioning, explosive power, and unbreakable confidence.</p>
+            <div class="tc-meta">
+              <span class="tc-tag-pill">Intermediate</span>
+              <span class="tc-tag-pill">60 min</span>
+            </div>
+          </div>
+          <div class="training-card" data-reveal data-delay="5" id="tc-6">
+            <div class="tc-icon">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <h3 class="tc-title">Personal Training</h3>
+            <p class="tc-desc">1-on-1 coaching tailored to your goals. Customized plans, real-time form correction, and accountability.</p>
+            <div class="tc-meta">
+              <span class="tc-tag-pill">Custom</span>
+              <span class="tc-tag-pill">By Schedule</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= SECTION 3: PROGRAMS / PRICING ======= -->
+    <section class="section section-programs" id="section-programs">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div class="section-tag">
+            <span class="tag-line"></span>
+            <span class="tag-text">MEMBERSHIP</span>
+            <span class="tag-line"></span>
+          </div>
+          <h2 class="section-title">
+            <span class="title-line">Choose your</span>
+            <span class="title-line title-accent">level.</span>
+          </h2>
+          <p class="section-subtitle">Flexible plans for every stage of your journey.</p>
+        </div>
+        <div class="pricing-grid">
+          <!-- BASIC -->
+          <div class="pricing-card" data-reveal data-delay="0" id="plan-basic">
+            <div class="pc-header">
+              <span class="pc-tier">Basic</span>
+              <div class="pc-price">
+                <span class="pc-currency">₹</span>
+                <span class="pc-amount">2,999</span>
+                <span class="pc-period">/month</span>
+              </div>
+              <p class="pc-tagline">Start strong. Build the habit.</p>
+            </div>
+            <ul class="pc-features">
+              <li class="pc-feature"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Full gym access 6AM–10PM</li>
+              <li class="pc-feature"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Basic equipment & free weights</li>
+              <li class="pc-feature"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Locker & shower access</li>
+              <li class="pc-feature"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>2 group classes/week</li>
+              <li class="pc-feature pc-disabled"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Personal trainer</li>
+              <li class="pc-feature pc-disabled"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Recovery suite</li>
+            </ul>
+            <a href="contact.html" class="btn-pricing">Get Started</a>
+          </div>
+          <!-- PRO (featured) -->
+          <div class="pricing-card pricing-featured" data-reveal data-delay="1" id="plan-pro">
+            <div class="pc-badge">Most Popular</div>
+            <div class="pc-header">
+              <span class="pc-tier">Pro</span>
+              <div class="pc-price">
+                <span class="pc-currency">₹</span>
+                <span class="pc-amount">5,999</span>
+                <span class="pc-period">/month</span>
+              </div>
+              <p class="pc-tagline">Serious athletes. Serious results.</p>
+            </div>
+            <ul class="pc-features">
+              <li class="pc-feature"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>24/7 unlimited gym access</li>
+              <li class="pc-feature"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>All equipment & premium machines</li>
+              <li class="pc-feature"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Unlimited group classes</li>
+              <li class="pc-feature"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Monthly trainer consultation</li>
+              <li class="pc-feature"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Performance analytics dashboard</li>
+              <li class="pc-feature pc-disabled"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Nutrition coaching</li>
+            </ul>
+            <a href="contact.html" class="btn-pricing btn-pricing-featured">Join Pro</a>
+          </div>
+          <!-- ELITE -->
+          <div class="pricing-card" data-reveal data-delay="2" id="plan-elite">
+            <div class="pc-header">
+              <span class="pc-tier">Elite</span>
+              <div class="pc-price">
+                <span class="pc-currency">₹</span>
+                <span class="pc-amount">9,999</span>
+                <span class="pc-period">/month</span>
+              </div>
+              <p class="pc-tagline">The ultimate transformation package.</p>
+            </div>
+            <ul class="pc-features">
+              <li class="pc-feature"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Everything in Pro</li>
+              <li class="pc-feature"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Dedicated personal trainer</li>
+              <li class="pc-feature"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Recovery suite (cryo, sauna, massage)</li>
+              <li class="pc-feature"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Custom nutrition plan & meal prep</li>
+              <li class="pc-feature"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Priority booking & VIP lounge</li>
+              <li class="pc-feature"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Quarterly body composition analysis</li>
+            </ul>
+            <a href="contact.html" class="btn-pricing">Go Elite</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= SECTION 4: TRANSFORMATION / STATS ======= -->
+    <section class="section section-transformation" id="section-transformation">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div class="section-tag">
+            <span class="tag-line"></span>
+            <span class="tag-text">RESULTS</span>
+            <span class="tag-line"></span>
+          </div>
+          <h2 class="section-title">
+            <span class="title-line">Numbers don't</span>
+            <span class="title-line title-accent">lie.</span>
+          </h2>
+        </div>
+        <div class="stats-grid" data-reveal>
+          <div class="stat-card" id="stat-1">
+            <span class="stat-number" data-target="500">0</span>
+            <span class="stat-suffix">+</span>
+            <span class="stat-label">Athletes Trained</span>
+          </div>
+          <div class="stat-card" id="stat-2">
+            <span class="stat-number" data-target="98">0</span>
+            <span class="stat-suffix">%</span>
+            <span class="stat-label">Retention Rate</span>
+          </div>
+          <div class="stat-card" id="stat-3">
+            <span class="stat-number" data-target="12">0</span>
+            <span class="stat-suffix">+</span>
+            <span class="stat-label">Years of Excellence</span>
+          </div>
+          <div class="stat-card" id="stat-4">
+            <span class="stat-number" data-target="50">0</span>
+            <span class="stat-suffix">+</span>
+            <span class="stat-label">Expert Coaches</span>
+          </div>
+        </div>
+        <div class="transformation-gallery" data-reveal style="margin-top: calc(var(--space-xl) * 1.5); display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-lg);">
+          <div class="gallery-item" style="border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border-subtle); position: relative;">
+            <img src="trans_1.png" alt="Transformation 1" style="width: 100%; height: 100%; object-fit: cover; display: block; aspect-ratio: 4/3; opacity: 0.9;" />
+            <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: var(--space-md); background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);">
+              <p style="color: var(--text-heading); font-weight: 700;">Arjun M. <span style="color: var(--accent-red); margin-left: var(--space-sm); font-size: 0.9rem;">- 12 KG in 6 Months</span></p>
+            </div>
+          </div>
+          <div class="gallery-item" style="border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border-subtle); position: relative;">
+            <img src="trans_2.png" alt="Transformation 2" style="width: 100%; height: 100%; object-fit: cover; display: block; aspect-ratio: 4/3; opacity: 0.9;" />
+            <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: var(--space-md); background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);">
+              <p style="color: var(--text-heading); font-weight: 700;">Sarah K. <span style="color: var(--accent-red); margin-left: var(--space-sm); font-size: 0.9rem;">+ Strength & Conditioning</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= SECTION 5: TESTIMONIALS ======= -->
+    <section class="section section-testimonials" id="section-testimonials">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div class="section-tag">
+            <span class="tag-line"></span>
+            <span class="tag-text">TESTIMONIALS</span>
+            <span class="tag-line"></span>
+          </div>
+          <h2 class="section-title">
+            <span class="title-line">Stories of</span>
+            <span class="title-line title-accent">transformation.</span>
+          </h2>
+        </div>
+        <div class="testimonials-grid">
+          <div class="testimonial-card" data-reveal data-delay="0" id="testimonial-1">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-quote">"Vyom didn't just change my body — it rewired how I think about discipline, effort, and what I'm capable of."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">AK</div>
+              <div>
+                <span class="author-name">Arjun K.</span>
+                <span class="author-role">Competitive Athlete</span>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card" data-reveal data-delay="1" id="testimonial-2">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-quote">"The coaching quality is unlike anything I've experienced. Every session feels engineered for my specific goals."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">SR</div>
+              <div>
+                <span class="author-name">Sneha R.</span>
+                <span class="author-role">Fitness Enthusiast</span>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card" data-reveal data-delay="2" id="testimonial-3">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-quote">"I lost 30kg in 8 months. But what I gained was a completely new identity. Vyom is a lifestyle, not a gym."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">VP</div>
+              <div>
+                <span class="author-name">Vikram P.</span>
+                <span class="author-role">Transformation Story</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= SECTION 6: CTA ======= -->
+    <section class="section section-cta" id="section-cta">
+      <div class="container">
+        <div class="cta-content" data-reveal>
+          <h2 class="cta-headline">
+            <span class="title-line">UNLEASH YOUR</span>
+            <span class="title-line title-accent">FULL POWER<span class="dot">.</span></span>
+          </h2>
+          <p class="cta-sub">Built through discipline. Defined by strength.<br/>For athletes, builders, and anyone ready to level up.</p>
+          <div class="cta-buttons">
+            <a href="contact.html" class="btn-primary btn-large" id="btn-join-final">
+              <span>Join Now</span>
+              <div class="btn-glow"></div>
+            </a>
+            <a href="contact.html" class="btn-text" id="btn-start-training">
+              Get in Touch
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= FOOTER ======= -->
+    <footer class="site-footer" id="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <span class="brand-mark">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.4 14.4l5.6-5.6a2 2 0 0 0 0-2.8l-1.6-1.6a2 2 0 0 0-2.8 0l-5.6 5.6M9.6 9.6L4 15.2a2 2 0 0 0 0 2.8l1.6 1.6a2 2 0 0 0 2.8 0l5.6-5.6M14 10l-4 4"/>
+          </svg>
+        </span>
+            <span class="brand-text">Vyom Fitness</span>
+            <p class="footer-tagline">Built through discipline.<br/>Defined by strength.</p>
+          </div>
+          <div class="footer-links-group">
+            <div class="footer-col">
+              <h4 class="footer-col-title">Experience</h4>
+              <a href="#hero">Overview</a>
+              <a href="#section-training">Training</a>
+              <a href="#section-programs">Programs</a>
+              <a href="#section-transformation">Results</a>
+            </div>
+            <div class="footer-col">
+              <h4 class="footer-col-title">Company</h4>
+              <a href="#">About</a>
+              <a href="#">Coaches</a>
+              <a href="#">Careers</a>
+              <a href="#">Press</a>
+            </div>
+            <div class="footer-col">
+              <h4 class="footer-col-title">Connect</h4>
+              <a href="#">Instagram</a>
+              <a href="#">YouTube</a>
+              <a href="#">Twitter</a>
+              <a href="contact.html">Contact</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span class="footer-copy">&copy; 2026 Vyom Fitness. All rights reserved.</span>
+          <div class="footer-legal">
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Cookies</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Cursor glow effect -->
+  <div class="cursor-glow" id="cursor-glow"></div>
+
+  <!-- CDN Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="lenis.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
